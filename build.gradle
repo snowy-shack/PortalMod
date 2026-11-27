@@ -53,6 +53,9 @@ minecraft {
         client {
             taskName("runClient")
             client true
+            // PhantomEye's actual offline-mode UUID, so dev playerdata/advancements stay
+            // consistent between launches instead of Forge's default random "Dev" session
+            args '--username', 'PhantomEye', '--uuid', '612b9b61-808f-31e6-9647-59361871809e'
         }
 
         server {
@@ -74,12 +77,18 @@ mixin {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
+    mavenCentral()
 //    maven { url = 'https://repo.spongepowered.org/maven' } // mixin
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.named('test', Test).configure {
+    useJUnit()
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

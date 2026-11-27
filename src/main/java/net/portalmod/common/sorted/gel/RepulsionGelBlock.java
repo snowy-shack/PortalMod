@@ -151,7 +151,10 @@ public class RepulsionGelBlock extends AbstractGelBlock {
 
             verticalBounce(entity, velocity);
 
-            if(level.isClientSide && (bounceFromSpeed || bounceFromJump)) {
+            // Only report the local player's own bounce; otherwise every client would also report
+            // whatever other player's replica it happens to be rendering as its own bounce.
+            boolean isLocalPlayer = entity instanceof PlayerEntity && ((PlayerEntity) entity).isLocalPlayer();
+            if (level.isClientSide && isLocalPlayer && (bounceFromSpeed || bounceFromJump)) {
                 PacketInit.INSTANCE.sendToServer(new CRepulsionGelBouncePacket(true));
             }
         }
@@ -161,7 +164,9 @@ public class RepulsionGelBlock extends AbstractGelBlock {
         IGelAffected gelAffected = ((IGelAffected) entity);
         if (entity.getDeltaMovement().y < -0.1) {
             if (entity.level.isClientSide) {
-                if (entity instanceof PlayerEntity) {
+                // Only the local player may report its own bounce state; otherwise every client
+                // would also report whatever other player's replica it happens to be rendering.
+                if (entity instanceof PlayerEntity && ((PlayerEntity) entity).isLocalPlayer()) {
                     gelAffected.setBounced(false);
                     PacketInit.INSTANCE.sendToServer(new CRepulsionGelBouncePacket(false));
                 }

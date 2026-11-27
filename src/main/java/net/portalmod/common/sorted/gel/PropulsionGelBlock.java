@@ -77,8 +77,12 @@ public class PropulsionGelBlock extends AbstractGelBlock {
 
         IGelAffected gelAffected = ((IGelAffected) entity);
 
-        // to each their own
-        if (entity.level.isClientSide == entity instanceof PlayerEntity) {
+        // Players simulate gel client-side and report ticks to the server; mobs simulate server-side.
+        // Without the isLocalPlayer check, every client would also run this for every *other* player's
+        // replica it renders, then report that player's gel state back to the server as its own.
+        boolean isLocalPlayerClientTick = entity.level.isClientSide && entity instanceof PlayerEntity && ((PlayerEntity) entity).isLocalPlayer();
+        boolean isServerMobTick = !entity.level.isClientSide && !(entity instanceof PlayerEntity);
+        if (isLocalPlayerClientTick || isServerMobTick) {
             if (isInSpeedGel) {
                 if (actuallyOnSpeedGel(pos, state, entity)) {
                     double speed = entity.getDeltaMovement().multiply(1, 0, 1).length();
