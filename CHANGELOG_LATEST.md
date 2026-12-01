@@ -1,10 +1,12 @@
-# Version 1.3.1
-### Changes
-- Added stonecutter recipes for Lunecast and Blackplate
+# Version 1.3.2
 
 ### Fixes
-- Fixed recursive Portals rendering outside their frame
-- Fixed Portal placement on lowered Platforms
-- Fixed `/portal` command being able to create broken Portals
-- Fixed levitation effect and firework rockets' flight
-- Removed additional upwards velocity applied from ceiling to floor Portals
+- Fixed Gel FOV issues on multiplayer
+- Fixed Goo interacting with waterlogged blocks replacing them with soul soil/sand
+- Fixed frames being sticky with Create
+- Fixed Portal rendering on AMD GPUs
+- Fixed slightly offset crosshair
+- Allow the Portal Gun to be put in Item Frames and Armor Stands
+- Fixed Portal teleports consuming a lot of hunger
+- Fixed Cube Dropper bottom UV being slightly off
+- Other minor fixes and tweaks
